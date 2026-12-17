@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.zip
+
+# Logs and run artifacts
+*.log
+*.err
+*_pid.txt
+AutoParry/real.txt
+AutoParry/run.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.vs/
+.vscode/
+*.user

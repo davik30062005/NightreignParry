@@ -1,0 +1,35 @@
+AutoParry - Elden Ring Nightreign
+=================================
+CHI DUNG KHI CHOI OFFLINE (tat Easy Anti-Cheat). Khi EAC bat, tool khong doc duoc game.
+
+Cach dung
+- Giai nen ca thu muc, chay AutoParry.exe (sau khi da vao game).
+- Tool CHI parry ke dich dang LOCK-ON va dang dung gan (xem max_parry_distance).
+- Dat khien parry duoc (khien nho 30xxxxxx / khien vua 31xxxxxx) vao O TRAI 1.
+- Gan phim Skill trong game vao phim Q (hoac doi "parry_scancode" trong config.json).
+- Cua so game phai o tren cung thi tool moi bam phim.
+
+Phim tat
+- F10: bat / tat
+- F5 : doi ho so khien (Buckler, khien vua, Golden Parry, Carian Retaliation)
+- F6 / F7: bam muon / som hon 5ms (ap dung moi don)
+- Shift+F6 / Shift+F7: chinh RIENG don vua parry -/+10ms (luu vao per_attack_offsets.json)
+- F9: quet heap lai (chi can khi danh sach tinh khong doc duoc)
+
+Log
+- Hien trong cua so va ghi vao autoparry.log.
+- "ra don ..." = quai bat dau don parry duoc; "PARRY: ..." = da bam;
+  "khong bam (...)" = ly do khong bam (vd khong cam khien o trai 1).
+
+config.json (cac muc hay chinh)
+- lock_on_only: true = chi parry ke dich dang lock-on (khong lock = khong parry); false = parry moi ke dich
+- max_parry_distance: chi parry khi ke dich cach toi da bao nhieu met (mac dinh 6; 0 = khong gioi han).
+  Moi dong PARRY trong log co ghi "cach X.Xm" de biet nen dat bao nhieu.
+- require_parry_shield: true/false - chi parry khi cam khien
+- left_slot_fixed: 1 = chi xet o trai 1; 2/3 = o khac; 0 = bat ky o trai nao
+- no_parry_weapons: [ID,...] - loai khien khong co ky nang Parry
+- list_poll_ms: chu ky doc danh sach ke dich (mac dinh 5ms)
+- Cac offset (chr_list_static, player_off, ...) chi dung cho ban game hien tai;
+  neu game cap nhat ma tool khong doc duoc thi no tu quay ve quet heap (cham hon).
+
+boss_attacks.json: du lieu don parry duoc cua 126 loai nhan vat (trich tu file game).

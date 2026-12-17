@@ -1,0 +1,55 @@
+{
+  "data_file": "boss_attacks.json",
+  "parry_scancode": 16,
+  "hold_ms": 40,
+  "rescan_seconds": 60,
+  "fast_scan_ms": 400,
+  "scan_threads": 4,
+  "use_chr_list": true,
+  "list_poll_ms": 5,
+  "chr_list_static": "0x3C0F0A8",
+  "chr_list_off": "0x17B98",
+  "chr_modules_off": "0x1B8",
+  "modules_anim_off": "0x18",
+  "module_obj_off": "0x18",
+  "lock_on_only": true,
+  "lock_target_off": "0x768",
+  "chr_handle_off": "0x8",
+  "max_parry_distance": 6.0,
+  "modules_phys_off": "0x68",
+  "phys_pos_off": "0x70",
+  "require_parry_shield": true,
+  "player_off": "0x174E8",
+  "gamedata_off": "0x5A0",
+  "weapons_off": "0x30C",
+  "left_slot_off": "",
+  "left_slot_fixed": 1,
+  "parry_weapon_ranges": [
+    "30000000-31999999"
+  ],
+  "no_parry_weapons": [],
+  "only_chr": [],
+  "active_profile": 0,
+  "profiles": [
+    {
+      "name": "Khien nho / Parry thuong (Buckler...)",
+      "lead_ms": 180
+    },
+    {
+      "name": "Khien vua / lon - Parry",
+      "lead_ms": 213
+    },
+    {
+      "name": "Golden Parry",
+      "lead_ms": 280
+    },
+    {
+      "name": "Carian Retaliation",
+      "lead_ms": 213
+    }
+  ],
+  "vtable_offset": "0x2C10360",
+  "off_anim": 16,
+  "off_owner": 24,
+  "off_name": 2480
+}
