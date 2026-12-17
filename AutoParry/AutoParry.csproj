@@ -9,6 +9,7 @@
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="config.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- config.json nay la ban dev (data_file tro ra goc repo); khong publish de khong ghi de Release\config.json -->
+    <None Include="config.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
   </ItemGroup>
 </Project>

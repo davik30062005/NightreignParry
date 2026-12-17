@@ -7,9 +7,14 @@ using System.Text.RegularExpressions;
 
 // AutoParry cho Elden Ring Nightreign — CHI DUNG OFFLINE (EAC tat). Chi DOC bo nho game; gui phim parry bang SendInput.
 // Phim: F10 bat/tat | F5 doi ho so khien | F6/F7 lech -/+5ms (luu theo ho so) | F9 quet lai ngay | --dry = chi ghi log, khong bam
+// Moi loi (ke ca crash) deu duoc in ra, ghi vao autoparry.log va cho bam phim -> cua so khong tu tat ma khong ro ly do.
+AppDomain.CurrentDomain.UnhandledException += (_, e) => Fail($"Loi khong mong muon: {e.ExceptionObject}");
 bool dry = args.Contains("--dry");
 var cfgPath = Path.Combine(AppContext.BaseDirectory, "config.json");
-var cfg = JsonNode.Parse(File.ReadAllText(cfgPath))!.AsObject();
+if (!File.Exists(cfgPath)) Fail($"Khong tim thay {cfgPath}\nHay giai nen CA thu muc Release (AutoParry.exe, config.json, boss_attacks.json phai nam cung mot cho).");
+JsonObject cfg;
+try { cfg = JsonNode.Parse(File.ReadAllText(cfgPath))!.AsObject(); }
+catch (Exception ex) { Fail($"config.json bi loi: {ex.Message}"); return; }
 int scancode = (int)cfg["parry_scancode"]!, holdMs = (int)cfg["hold_ms"]!, rescanS = (int)cfg["rescan_seconds"]!;
 var profiles = cfg["profiles"]!.AsArray();
 int prof = (int)cfg["active_profile"]!;
@@ -23,7 +28,7 @@ void SaveCfg() { cfg["active_profile"] = prof; File.WriteAllText(cfgPath, cfg.To
 var table = new Dictionary<string, (string name, Dictionary<int, double[]> win)>();
 var dataFile = (string)cfg["data_file"]!;
 if (!Path.IsPathRooted(dataFile)) dataFile = Path.Combine(AppContext.BaseDirectory, dataFile);
-if (!File.Exists(dataFile)) { Console.WriteLine($"Khong tim thay {dataFile}"); Console.ReadKey(); return; }
+if (!File.Exists(dataFile)) Fail($"Khong tim thay {dataFile}\nKiem tra \"data_file\" trong {cfgPath} (ban phat hanh dung \"boss_attacks.json\").");
 Console.Title = "AutoParry Nightreign - F10 bat/tat | F5 khien | F6/F7 lech chung | Shift+F6/F7 lech rieng | F9 quet lai";
 foreach (var c in JsonDocument.Parse(File.ReadAllText(dataFile)).RootElement.EnumerateObject())
 {
@@ -46,8 +51,16 @@ Process proc = null;
 while ((proc = Process.GetProcessesByName("nightreign").OrderByDescending(p => p.PrivateMemorySize64).FirstOrDefault()) == null)
 { Console.WriteLine("Cho nightreign.exe..."); Thread.Sleep(3000); }
 var h = W.OpenProcess(0x0010 | 0x0400, false, proc.Id);
-if (h == IntPtr.Zero) { Log($"OpenProcess loi {Marshal.GetLastWin32Error()} — game dang bat EAC hoac chay quyen admin"); return; }
-long exeBase = proc.MainModule!.BaseAddress.ToInt64();
+if (h == IntPtr.Zero)
+{
+    int err = Marshal.GetLastWin32Error();
+    Fail($"Khong mo duoc nightreign.exe (OpenProcess loi {err}).\n" + (err == 5
+        ? "Bi tu choi truy cap: game dang bat Easy Anti-Cheat (phai choi OFFLINE), hoac game chay bang quyen Administrator\n-> chuot phai AutoParry.bat > Run as administrator."
+        : "Hay tat EAC va chay lai tool bang quyen Administrator."));
+}
+long exeBase;
+try { exeBase = proc.MainModule!.BaseAddress.ToInt64(); }
+catch (Exception ex) { Fail($"Khong doc duoc module cua game ({ex.Message}).\nGame dang bat EAC hoac can chay tool bang quyen Administrator."); return; }
 long VT = exeBase + vtOff;
 Log($"Gan PID {proc.Id}, exe 0x{exeBase:X}");
 
@@ -395,6 +408,18 @@ while (!proc.HasExited)
     Thread.Sleep(1);
 }
 Log("Game da tat.");
+
+// In loi, ghi vao autoparry.log, cho bam phim roi thoat (khong de cua so tu tat ma khong thay loi).
+[System.Diagnostics.CodeAnalysis.DoesNotReturn]
+static void Fail(string msg)
+{
+    Console.ForegroundColor = ConsoleColor.Red;
+    Console.WriteLine("\n[LOI] " + msg);
+    Console.ResetColor();
+    try { File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "autoparry.log"), $"{DateTime.Now:HH:mm:ss.fff} [LOI] {msg}{Environment.NewLine}"); } catch { }
+    if (!Console.IsInputRedirected) { Console.WriteLine("\nBam phim bat ky de thoat..."); Console.ReadKey(true); }
+    Environment.Exit(1);
+}
 
 static class W
 {

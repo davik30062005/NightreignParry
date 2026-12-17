@@ -64,14 +64,15 @@ Tất cả công cụ chỉ **đọc** bộ nhớ game; AutoParry gửi phím b�
 
 ## Build
 
-Cần [.NET 10 SDK](https://dotnet.microsoft.com/download).
+> **Lưu ý:** nút *Code → Download ZIP* chỉ tải mã nguồn, **không có `AutoParry.exe`**. Muốn dùng ngay thì tải ở mục [Releases](https://github.com/davik30062005/NightreignParry/releases/latest); muốn tự build thì làm như dưới đây.
+
+Cần [.NET 10 SDK](https://dotnet.microsoft.com/download). Chạy `build.bat` (hoặc lệnh dưới), exe sẽ nằm trong `Release\` cạnh `config.json` và `boss_attacks.json`, rồi chạy `AutoParry.bat`:
 
 ```powershell
-cd AutoParry
-dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true
+dotnet publish AutoParry -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o Release
 ```
 
-Sau đó chép `AutoParry.exe` cùng `config.json` và `boss_attacks.json` vào cùng một thư mục.
+Nếu tool báo lỗi, cửa sổ sẽ dừng lại và lỗi cũng được ghi vào `Release\autoparry.log`. Lỗi `OpenProcess loi 5` nghĩa là game đang bật Easy Anti-Cheat hoặc chạy bằng quyền Administrator (chạy `AutoParry.bat` bằng *Run as administrator*).
 
 ### Tạo lại `boss_attacks.json` (TaeExtract)
 
