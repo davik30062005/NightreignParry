@@ -20,6 +20,9 @@ Log
 - Hien trong cua so va ghi vao autoparry.log.
 - "ra don ..." = quai bat dau don parry duoc; "PARRY: ..." = da bam;
   "khong bam (...)" = ly do khong bam (vd khong cam khien o trai 1).
+- Neu co loi, tool in dong [LOI] mau do kem cach sua va cho bam phim moi tat.
+  "OpenProcess loi 5" = game dang bat EAC hoac chay quyen Administrator
+  -> choi OFFLINE, hoac chuot phai AutoParry.exe > Run as administrator.
 
 config.json (cac muc hay chinh)
 - lock_on_only: true = chi parry ke dich dang lock-on (khong lock = khong parry); false = parry moi ke dich
